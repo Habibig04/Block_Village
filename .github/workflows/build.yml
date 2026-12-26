@@ -20,25 +20,25 @@ jobs:
           A=$(uname -m)
           D=AppDir/usr/bin
           mkdir -p $D
-          cp -r target/release/block_village assets $D/
-          printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/bin/block_village" "$@"\n' > AppDir/AppRun
+          cp -r target/release/ashfall assets $D/
+          printf '#!/bin/sh\nexec "$(dirname "$(readlink -f "$0")")/usr/bin/ashfall" "$@"\n' > AppDir/AppRun
           chmod +x AppDir/AppRun
-          printf '[Desktop Entry]\nType=Application\nName=Block Village\nExec=block_village\nIcon=block_village\nCategories=Game;\n' > AppDir/block_village.desktop
-          convert assets/ui/title.png -resize '256x256!' AppDir/block_village.png
+          printf '[Desktop Entry]\nType=Application\nName=ASHFALL\nExec=ashfall\nIcon=ashfall\nCategories=Game;\n' > AppDir/ashfall.desktop
+          convert assets/ui/title.png -resize '256x256!' AppDir/ashfall.png
           wget -q -O appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$A.AppImage
           chmod +x appimagetool
-          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$A ./appimagetool AppDir block-village-${{ matrix.name }}.AppImage
+          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=$A ./appimagetool AppDir ashfall-${{ matrix.name }}.AppImage
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory dist | Out-Null
-          Copy-Item target/release/block_village.exe dist/
+          Copy-Item target/release/ashfall.exe dist/
           Copy-Item -Recurse assets dist/
-          Compress-Archive -Path dist/* -DestinationPath block-village-${{ matrix.name }}.zip
+          Compress-Archive -Path dist/* -DestinationPath ashfall-${{ matrix.name }}.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: block-village-${{ matrix.name }}
-          path: block-village-${{ matrix.name }}.*
+          name: ashfall-${{ matrix.name }}
+          path: ashfall-${{ matrix.name }}.*
   release:
     if: startsWith(github.ref, 'refs/tags/')
     needs: build
